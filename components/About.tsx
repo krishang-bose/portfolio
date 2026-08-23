@@ -9,24 +9,6 @@ const HIGHLIGHT_COLOR = {
 	cyan: "var(--neon-cyan)",
 };
 
-const STATS = [
-	{ value: "8.9", label: "CGPA / 10", sub: "Merit Scholar" },
-	{ value: "3k+", label: "Users Reached", sub: "Across projects" },
-	{ value: "4+", label: "Projects Shipped", sub: "Production-grade" },
-	{ value: "2025", label: "Industry Intern", sub: "Eleven Studios" },
-];
-
-const INTERESTS = [
-	{ emoji: "♟️", label: "Chess" },
-	{ emoji: "🏀", label: "Basketball" },
-	{ emoji: "🎵", label: "Music" },
-	{ emoji: "📚", label: "Reading" },
-	{ emoji: "🎮", label: "Gaming" },
-	{ emoji: "🧠", label: "Problem Solving" },
-	{ emoji: "⚡", label: "Competitive Programming" },
-	{ emoji: "🔢", label: "DSA" },
-];
-
 export default function About() {
 	return (
 		<Section id="about" number="09" title="About Me">
@@ -40,33 +22,24 @@ export default function About() {
 					}}
 				>
 					<p
-						className="text-[0.92rem] leading-[1.9] tracking-[0.01em]"
+						className="text-[0.92rem] leading-[1.9] tracking-[0.01em] whitespace-pre-line"
 						style={{ color: "var(--clr-secondary)" }}
 					>
-						I&apos;m Krishang — a final year CS student at{" "}
-						<span style={{ color: "var(--neon-green)", fontWeight: 600 }}>
-							Bennett University
-						</span>{" "}
-						who is genuinely obsessed with{" "}
-						<span style={{ color: "var(--neon-green)", fontWeight: 600 }}>
-							problem solving
-						</span>
-						. Competitive programming and DSA aren&apos;t a grind for me,
-						they&apos;re the most fun I have in front of a screen. I treat every
-						hard problem like a chess game: you study the position, find the
-						right move, and when it clicks it&apos;s one of the best feelings in
-						the world.{" "}
-						<span style={{ color: "var(--neon-cyan)", fontWeight: 600 }}>
-							Chess
-						</span>{" "}
-						is probably where that mindset came from, I&apos;ve been playing
-						since I was a kid and it taught me that losing is just data. Off the
-						screen, I&apos;m on the{" "}
-						<span style={{ color: "var(--neon-cyan)", fontWeight: 600 }}>
-							basketball court
-						</span>{" "}
-						as much as I can be, nothing clears your head like a good run. Music
-						is always playing in the background, whatever I&apos;m doing.
+						{resume.intro.map((seg, i) =>
+							seg.highlight ? (
+								<span
+									key={i}
+									style={{
+										color: HIGHLIGHT_COLOR[seg.highlight],
+										fontWeight: 600,
+									}}
+								>
+									{seg.text}
+								</span>
+							) : (
+								<span key={i}>{seg.text}</span>
+							)
+						)}
 					</p>
 				</div>
 			</BlurFade>
@@ -74,7 +47,7 @@ export default function About() {
 			{/* Stats row */}
 			<BlurFade delay={0.1} inView>
 				<div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-					{STATS.map((s) => (
+					{resume.stats.map((s) => (
 						<div
 							key={s.label}
 							role="img"
@@ -137,7 +110,7 @@ export default function About() {
 						Interests &amp; hobbies
 					</p>
 					<div className="flex flex-wrap gap-2">
-						{INTERESTS.map((item) => (
+						{resume.interests.map((item) => (
 							<div
 								key={item.label}
 								role="img"

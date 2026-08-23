@@ -4,22 +4,42 @@ export const resume = {
 	name: "Krishang Bose",
 
 	intro: [
-		{ text: "I'm Krishang — a final year CS student at " },
-		{ text: "Bennett University", highlight: "green" },
-		{ text: " who is genuinely obsessed with " },
-		{ text: "problem solving", highlight: "green" },
-		{
-			text: ". Competitive programming and DSA aren't a grind for me, they're the most fun I have in front of a screen. I treat every hard problem like a chess game: you study the position, find the right move, and when it clicks it's one of the best feelings in the world. ",
-		},
-		{ text: "Chess", highlight: "cyan" },
-		{
-			text: " is probably where that mindset came from, I've been playing since I was a kid and it taught me that losing is just data. Off the screen, I'm on the ",
-		},
+		{ text: "Hey, I'm Krishang. Give me a hard problem and I'm happier than most people are on vacation, whether it's a " },
+		{ text: "DSA grind", highlight: "green" },
+		{ text: ", a " },
+		{ text: "competitive programming contest", highlight: "green" },
+		{ text: ", or a " },
+		{ text: "chess game", highlight: "cyan" },
+		{ text: " where I'm three moves deep into a plan. I don't wait around for permission to take ownership of something, if it needs doing, I do it.\n\nI'm also pretty social, I like talking to people about pretty much anything. When I'm not solving problems, you'll find me at the " },
+		{ text: "gym", highlight: "cyan" },
+		{ text: ", on the " },
 		{ text: "basketball court", highlight: "cyan" },
-		{
-			text: " as much as I can be, nothing clears your head like a good run. Music is always playing in the background, whatever I'm doing.",
-		},
+		{ text: ", in the " },
+		{ text: "pool", highlight: "cyan" },
+		{ text: ", watching movies, or reading a book, or lately, going down a rabbit hole on " },
+		{ text: "agentic coding and local LLMs", highlight: "green" },
+		{ text: ", on whatever's caught my interest that week. I'm a 4th year CSE student at " },
+		{ text: "Bennett University", highlight: "green" },
+		{ text: ", and I build software because it's the most direct way I've found to turn problem solving into something real." },
 	] as IntroSegment[],
+
+	stats: [
+		{ value: "8.9", label: "CGPA / 10", sub: "Merit Scholar" },
+		{ value: "3k+", label: "Users Reached", sub: "Across projects" },
+		{ value: "4+", label: "Projects Shipped", sub: "Production-grade" },
+		{ value: "2025", label: "Industry Intern", sub: "Eleven Studios" },
+	],
+
+	interests: [
+		{ emoji: "♟️", label: "Chess" },
+		{ emoji: "🏀", label: "Basketball" },
+		{ emoji: "🎵", label: "Music" },
+		{ emoji: "📚", label: "Reading" },
+		{ emoji: "🎮", label: "Gaming" },
+		{ emoji: "🧠", label: "Problem Solving" },
+		{ emoji: "⚡", label: "Competitive Programming" },
+		{ emoji: "🔢", label: "DSA" },
+	],
 	contact: {
 		email: "bosekrishang@gmail.com",
 		github: {
