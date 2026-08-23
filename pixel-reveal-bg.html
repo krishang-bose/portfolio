@@ -55,7 +55,7 @@
   </div>
 
   <script>
-    (function () {
+    (() => {
       const canvas = document.getElementById('pixelCanvas');
       const ctx = canvas.getContext('2d');
 
@@ -69,10 +69,10 @@
       const EASE_DOWN = 0.05;       // settle/fade speed
 
       let width, height, cols, rows;
-      let cellSizeFull = CELL_SIZE; // cached
-      let activeCells = new Map();  // key: index, value: {x,y,lift,target}
+      const cellSizeFull = CELL_SIZE; // cached
+      const activeCells = new Map();  // key: index, value: {x,y,lift,target}
       let cellIndexCache = [];      // precomputed positions
-      let mouse = { x: -9999, y: -9999 };
+      const mouse = { x: -9999, y: -9999 };
 
       function resize() {
         width = window.innerWidth;

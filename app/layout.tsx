@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Geist } from "next/font/google";
-import dynamic from "next/dynamic";
-import { ThemeProvider } from "@/context/ThemeContext";
 import { cn } from "@/lib/utils";
-
-// These components use browser-only APIs (mouse events, window, Framer Motion
-// animations) — SSR output would never match, so skip SSR entirely.
-const SmoothCursor  = dynamic(() => import("@/components/SmoothCursor"),  { ssr: false });
-const ScrollProgress = dynamic(() => import("@/components/ScrollProgress"), { ssr: false });
-const StarField     = dynamic(() => import("@/components/StarField"),     { ssr: false });
-const Dock          = dynamic(() => import("@/components/Dock"),          { ssr: false });
+import ClientShell from "@/components/ClientShell";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -44,26 +36,22 @@ export default function RootLayout({
 		>
 			<head>
 				{/* Blocking script — runs before first paint, prevents white flash */}
-				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: trusted static string, not user input */}
+				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: trusted static init script */}
 				<script
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: trusted static init script
 					dangerouslySetInnerHTML={{
 						__html: `document.documentElement.setAttribute('data-theme','dark');`,
 					}}
 				/>
 			</head>
 			<body>
-				<ThemeProvider>
-					<SmoothCursor />
-					<ScrollProgress />
-					<StarField />
-					<Dock />
+				<ClientShell>
 					{children}
 					<footer className="footer">
 						<p>Krishang Bose &mdash; {new Date().getFullYear()}</p>
 					</footer>
-				</ThemeProvider>
+				</ClientShell>
 			</body>
 		</html>
 	);
 }
+
