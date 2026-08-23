@@ -1,5 +1,25 @@
+type IntroSegment = { text: string; highlight?: "green" | "cyan" };
+
 export const resume = {
 	name: "Krishang Bose",
+
+	intro: [
+		{ text: "I'm Krishang — a final year CS student at " },
+		{ text: "Bennett University", highlight: "green" },
+		{ text: " who is genuinely obsessed with " },
+		{ text: "problem solving", highlight: "green" },
+		{
+			text: ". Competitive programming and DSA aren't a grind for me, they're the most fun I have in front of a screen. I treat every hard problem like a chess game: you study the position, find the right move, and when it clicks it's one of the best feelings in the world. ",
+		},
+		{ text: "Chess", highlight: "cyan" },
+		{
+			text: " is probably where that mindset came from, I've been playing since I was a kid and it taught me that losing is just data. Off the screen, I'm on the ",
+		},
+		{ text: "basketball court", highlight: "cyan" },
+		{
+			text: " as much as I can be, nothing clears your head like a good run. Music is always playing in the background, whatever I'm doing.",
+		},
+	] as IntroSegment[],
 	contact: {
 		email: "bosekrishang@gmail.com",
 		github: {

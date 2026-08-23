@@ -2,6 +2,12 @@
 
 import { BlurFade } from "@/components/ui/blur-fade";
 import Section from "./Section";
+import { resume } from "@/data/resume";
+
+const HIGHLIGHT_COLOR = {
+	green: "var(--neon-green)",
+	cyan: "var(--neon-cyan)",
+};
 
 const STATS = [
 	{ value: "8.9", label: "CGPA / 10", sub: "Merit Scholar" },
