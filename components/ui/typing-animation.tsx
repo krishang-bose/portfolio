@@ -59,7 +59,12 @@ interface TypingAnimationProps extends Omit<MotionProps, "children"> {
 	cursorStyle?: "line" | "block" | "underscore";
 }
 
-export function TypingAnimation({
+export function TypingAnimation(props: TypingAnimationProps) {
+	const source = JSON.stringify(props.words ?? props.children);
+	return <TypingSequence key={source} {...props} />;
+}
+
+function TypingSequence({
 	children,
 	words,
 	className,
@@ -100,17 +105,6 @@ export function TypingAnimation({
 	const deletingSpeed = deleteSpeed ?? typingSpeed / 2;
 
 	const shouldStart = startOnView ? isInView : true;
-	const animationSourceKey = useMemo(
-		() => (words ? words.join("\u0000") : (children ?? "")),
-		[words, children],
-	);
-
-	useEffect(() => {
-		setDisplayedText("");
-		setCurrentWordIndex(0);
-		setCurrentCharIndex(0);
-		setPhase("typing");
-	}, [animationSourceKey]);
 
 	useEffect(() => {
 		let timeout: ReturnType<typeof setTimeout> | null = null;

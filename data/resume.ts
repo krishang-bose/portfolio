@@ -61,15 +61,15 @@ export const resume = {
 			institution: "Bennett University",
 			badge: "Merit-Based Scholar",
 			degree: "B.Tech in Computer Science and Engineering (Quantum Computing)",
-			cgpa: "8.9",
+			result: "8.9 / 10",
 			location: "Greater Noida, India",
 			duration: "2023 – 2027",
 		},
 		{
 			institution: "The Air Force School",
 			badge: "CBSE",
-			degree: "Schooling (12th & 10th grade)",
-			cgpa: "90",
+			degree: "Class XII and Class X",
+			result: "Class XII 90% · Class X 85%",
 			location: "New Delhi, India",
 			duration: "2012 – 2022",
 		},
@@ -89,18 +89,29 @@ export const resume = {
 				"Embeddings",
 				"Vector Databases",
 				"Function Calling",
-				"FastAPI",
 			],
 		},
 		{
-			category: "Frameworks & Tools",
+			category: "Web & APIs",
 			items: [
-				"MERN",
+				"React",
+				"Node.js",
+				"Express",
 				"Next.js",
 				"REST APIs",
 				"Socket.IO",
+				"FastAPI",
 				"JWT",
-				"Supabase",
+			],
+		},
+		{
+			category: "Libraries & tools",
+			items: [
+				"MongoDB (Mongoose)",
+				"Supabase (PostgreSQL)",
+				"D3.js",
+				"Tailwind CSS",
+				"Zustand",
 				"Vercel",
 				"Git",
 				"GitHub",
@@ -111,7 +122,7 @@ export const resume = {
 
 	experience: [
 		{
-			role: "Development Intern",
+			role: "Full-Stack Development Intern",
 			company: "Eleven Studios",
 			stack: ["React", "JavaScript", "Framer Motion", "Vercel"],
 			duration: "June 2025 – Aug 2025",
@@ -125,18 +136,23 @@ export const resume = {
 
 	research: [
 		{
-			title: "Quantum-Classical Hybrid Methods for STAR-RIS Beamforming",
+			title: "Hybrid Quantum Classical Framework for STAR-RIS V2X",
 			year: "2026",
 			affiliation: "Bennett University",
-			status: "Submitted for Publication",
+			status: "Presented at ICCTRDA 2026, Duy Tan University",
+			result: {
+				algorithm: "QDDPG",
+				snr: 30,
+				throughput: 10.51,
+				comparison: "28% above QAOA and 111% above QPPO",
+			},
 			link: {
 				label: "Simulation Code",
 				url: "https://github.com/krishang-bose/quantum-beamforming-star-ris",
 			},
 			bullets: [
-				"Built a vehicular V2X simulation where a Base Station (4 Tx antennas, P_max = 5 W) beamforms through a STAR-RIS to simultaneously serve reflection-side and transmission-side cars moving at 5–30 m/s — modelling Rayleigh fading, per-slot Doppler phase rotation, and Jakes coherence decay (down to 0.21 at 30 m/s) at 5.9 GHz DSRC.",
-				"Benchmarked three quantum-enhanced algorithms across 30 Monte Carlo trials per operating point: QAOA (4-qubit coarse search over 16 RIS-group configurations + L-BFGS-B warm-started from analytic gradients + classical gradient refinement), QDDPG (PQC actor with classical critic), and QPPO (3-layer PQC optimised for max-min fairness rather than sum-rate). Analytic Hamiltonian gradients verified against central-difference FD at < 1e-7 error before every run.",
-				"QAOA achieved 4.25 bits/s/Hz at SNR = 20 dB, outperforming QDDPG by 35% and QPPO by 38%. Key finding: QPPO's lower sum-rate is by design — it optimises max-min fairness, revealing a fundamental trade-off between user-fairness and aggregate throughput in STAR-RIS-assisted V2X.",
+				"I built a STAR-RIS vehicle-to-everything (V2X) simulation in Python with Qiskit to compare how QAOA, QDDPG, and QPPO direct wireless signals to fast-moving vehicles. The simulation models path loss, Rayleigh fading, and Doppler effects.",
+				"I ran up to 30 Monte Carlo trials per test condition, varying the signal-to-noise ratio, vehicle speed, array size, and user density.",
 			],
 		},
 	],
@@ -164,8 +180,10 @@ export const resume = {
 			title: "Codeforces · LeetCode · CSES Problem Set",
 			year: "",
 			detail: "Solved 1000+ algorithmic problems",
-			venue: "Codeforces, LeetCode",
-			leetcodeUrl: "https://codolio.com/profile/krishang6969",
+			profiles: [
+				{ label: "Codeforces", url: "https://codeforces.com/profile/krishang_6969" },
+				{ label: "LeetCode", url: "https://leetcode.com/u/krishangbose123" },
+			],
 		},
 	],
 
@@ -176,19 +194,12 @@ export const resume = {
 			year: "2026",
 			links: [{ label: "Hail", url: "https://hail-one.vercel.app/" }],
 			bullets: [
-				"Built a startup intelligence platform in Next.js 14 + TypeScript where a single search delivers: an AI-synthesized company profile (mission, industry, tech stack, recent news scraped live via Firecrawl), a D3.js hierarchical dendrogram of the org chart segmented by role (founder → CTO → engineer → recruiter), and one-click generation of personalized LinkedIn DMs and cold emails tailored to the specific person selected — all in a single, cohesive flow.",
-				"Engineered the AI backbone as a 4-provider fallback chain (Gemini → Groq → Cohere → Together AI) in lib/openai.ts with automatic rate-limit detection and provider switching so zero requests are ever blocked; backed by a 3-table Supabase PostgreSQL schema (companies, people, messages) with UUID keys, cascading foreign keys, and Row-Level Security — first lookup costs one AI call, every repeat is instant. Per-user rate limiting (2 searches/day) enforced via NextAuth Google OAuth session IDs.",
+				"I built a platform that helps users discover startups, explore company hierarchies through interactive D3.js trees, and draft personalized outreach.",
+				"I achieved 99%+ generation reliability by validating each response against a JSON schema and switching providers when outages or quota limits interrupted a request. The fallback order was Gemini, Groq (Llama 3.3 70B), Together AI, then Cohere.",
+				"Normalizing data from eight sources cut prompt token usage by 40%. A 24-hour Supabase cache sped up repeat searches.",
+				"I integrated Google sign-in through NextAuth v5 and added separate rate limits for signed-in users and anonymous visitors.",
 			],
-			stack: [
-				"Next.js",
-				"TypeScript",
-				"Gemini",
-				"Groq",
-				"Cohere",
-				"Firecrawl",
-				"Supabase",
-				"D3.js",
-			],
+			stack: ["Next.js", "TypeScript", "Supabase (PostgreSQL)", "D3.js", "NextAuth", "Firecrawl"],
 		},
 		{
 			name: "ChefMate – Smart Kitchen Assistant",
@@ -198,18 +209,11 @@ export const resume = {
 				{ label: "GitHub", url: "https://github.com/krishang-bose/ChefMate" },
 			],
 			bullets: [
-				"Led a 4-member team to build a full-featured culinary platform at a hackathon: a React 19 + Zustand SPA with 8 distinct pages — a personal Recipe Diary with full CRUD and Cloudinary image uploads, community Blog, Cooking Courses, CSV-powered Recipe Search, Leaflet.js interactive Map for local discovery, and a built-in Kitchen Timer — all behind a JWT-authenticated multi-page routing system.",
-				"Architected the Node.js/Express/MongoDB backend with an MVC structure across auth, recipe, and blog controllers: bcrypt password hashing (salt rounds 10), httpOnly cookie-based JWT sessions, and a Cloudinary media pipeline for profile and recipe images; the recipe search engine parses a structured CSV dataset in-memory for keyword-matched results without a dedicated DB query layer.",
+				"I built bilingual recipe search in English and Hindi. The service loads a CSV dataset at startup and lets users search by partial recipe names or ingredients through a REST API.",
+				"I protected blog editing with JWT authentication and bcrypt password hashing. The app stores tokens in HTTP-only cookies and keeps the client session in sync with Zustand and Axios.",
+				"I built a store locator that uses browser geolocation and OpenStreetMap Nominatim to find nearby grocery stores, restaurants, and cafés. A Leaflet map shows the results alongside the user’s location.",
 			],
-			stack: [
-				"Node.js",
-				"Express",
-				"MongoDB",
-				"React",
-				"Zustand",
-				"Cloudinary",
-				"Leaflet.js",
-			],
+			stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Leaflet", "Zustand"],
 		},
 		{
 			name: "InFuturum 3.0 – ACM Tech Fest Platform",
@@ -236,17 +240,10 @@ export const resume = {
 	leadership: [
 		{
 			role: "Technical Head",
-			org: "ACM Student Chapter, BU",
+			org: "ACM Student Chapter, BU · Alan Turing Club",
 			duration: "2024 – 2025",
 			description:
-				"Led hackathons and technology festival web projects, mentored over 15 junior members directly.",
-		},
-		{
-			role: "Co-Head",
-			org: "Alan Turing Club",
-			duration: "2024 – 2025",
-			description:
-				"Coordinated technical events and competitions, engaging with industry mentors such as Akshay Saini. Guided and mentored over 15 students in Data Structures and Competitive Programming.",
+				"I coordinated technical events and competitions with industry mentors including Akshay Saini, led hackathons and tech festival website projects, and mentored 15+ students in data structures, algorithms, and competitive programming.",
 		},
 	],
 };

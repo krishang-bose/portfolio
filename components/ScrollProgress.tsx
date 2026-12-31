@@ -11,17 +11,22 @@ export default function ScrollProgress() {
 
 		const onScroll = () => {
 			const scrollTop = window.scrollY;
-			const docHeight =
-				document.documentElement.scrollHeight - window.innerHeight;
+			const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 			const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-			bar.style.width = `${progress * 100}%`;
+			bar.style.transform = `scaleX(${Math.max(0, Math.min(1, progress))})`;
 		};
 
+		const observer = new ResizeObserver(onScroll);
+		observer.observe(document.body);
+		onScroll();
 		window.addEventListener("scroll", onScroll, { passive: true });
-		return () => window.removeEventListener("scroll", onScroll);
+		window.addEventListener("resize", onScroll);
+		return () => {
+			observer.disconnect();
+			window.removeEventListener("scroll", onScroll);
+			window.removeEventListener("resize", onScroll);
+		};
 	}, []);
 
-	return (
-		<div ref={barRef} className="scroll-progress" style={{ width: "0%" }} />
-	);
+	return <div ref={barRef} className="scroll-progress" aria-hidden />;
 }

@@ -1,87 +1,32 @@
-"use client";
-
-import { useTheme } from "@/context/ThemeContext";
 import { resume } from "@/data/resume";
 import Section from "./Section";
 
-const DARK_COLORS: Record<
-	string,
-	{ bg: string; border: string; text: string }
-> = {
-	Languages: {
-		bg: "rgba(13,21,50,0.55)",
-		border: "rgba(85,119,204,0.28)",
-		text: "#6688cc",
-	},
-	"AI / LLM": {
-		bg: "rgba(11,19,46,0.55)",
-		border: "rgba(68,102,187,0.28)",
-		text: "#5577bb",
-	},
-	"Frameworks & Tools": {
-		bg: "rgba(10,18,44,0.55)",
-		border: "rgba(102,136,221,0.28)",
-		text: "#7799dd",
-	},
-};
-
-const LIGHT_COLORS: Record<
-	string,
-	{ bg: string; border: string; text: string }
-> = {
-	Languages: {
-		bg: "rgba(51,85,238,0.08)",
-		border: "rgba(51,85,238,0.28)",
-		text: "#3355ee",
-	},
-	"AI / LLM": {
-		bg: "rgba(119,85,204,0.08)",
-		border: "rgba(119,85,204,0.28)",
-		text: "#7755cc",
-	},
-	"Frameworks & Tools": {
-		bg: "rgba(0,180,216,0.08)",
-		border: "rgba(0,180,216,0.28)",
-		text: "#008aaa",
-	},
-};
+const icons = [
+	"M5 3h2v2H5v2H3v2h2v2h2v2H5v-2H3V9H1V7h2V5h2zm6 0h-2v2h2v2h2v2h-2v2H9v2h2v-2h2V9h2V7h-2V5h-2z",
+	"M7 0h2v3h4v2h2v8h-2v2H3v-2H1V5h2V3h4zM3 5v8h10V5zM5 7h2v3H5zm4 0h2v3H9z",
+	"M1 2h14v12H1zm2 2v8h10V4zM4 5h2v2H4zm2 2h2v2H6zM4 9h2v2H4zm5 0h3v2H9z",
+	"M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm10 0h2v2h2v2h-2v2h-2v-2H9v-2h2z",
+];
 
 export default function Skills() {
-	const { theme } = useTheme();
-	const CATEGORY_COLORS = theme === "dark" ? DARK_COLORS : LIGHT_COLORS;
-
 	return (
-		<Section id="skills" number="02" title="Technical Skills">
-			<div className="flex flex-col gap-8">
-				{resume.skills.map((group) => {
-					const color =
-						CATEGORY_COLORS[group.category] ?? CATEGORY_COLORS["Languages"];
-					return (
-						<div key={group.category} className="flex flex-col gap-[0.85rem]">
-							<span
-								className="font-mono text-[0.65rem] tracking-[0.16em] uppercase font-semibold"
-								style={{ color: color.text }}
-							>
-								{group.category}
-							</span>
-							<div className="flex flex-wrap gap-2">
-								{group.items.map((item) => (
-									<span
-										key={item}
-										className="inline-block font-mono text-[0.82rem] tracking-[0.04em] px-[1rem] py-[0.45rem] rounded-[5px] border cursor-default transition-all duration-[0.15s] ease-out hover:-translate-y-0.5 hover:shadow-[0_6px_16px_rgba(0,0,0,0.4)]"
-										style={{
-											background: color.bg,
-											borderColor: color.border,
-											color: color.text,
-										}}
-									>
-										{item}
-									</span>
-								))}
-							</div>
-						</div>
-					);
-				})}
+		<Section id="skills" title="Technical skills">
+			<div className="inventory frame">
+				{resume.skills.map(({ category, items }, i) => (
+					<div key={category}>
+						<h3>
+							<svg aria-hidden viewBox="0 0 16 16" fill="currentColor" fillRule="evenodd">
+								<path d={icons[i]} />
+							</svg>
+							{category}
+						</h3>
+						<ul>
+							{items.map((skill) => (
+								<li key={skill}>{skill}</li>
+							))}
+						</ul>
+					</div>
+				))}
 			</div>
 		</Section>
 	);
