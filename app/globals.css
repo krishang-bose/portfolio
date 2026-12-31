@@ -1065,9 +1065,6 @@ article .preview {
 	initial-value: 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
-	#hero canvas:not([data-ready]) {
-		animation: loading-screen 1.3s steps(8) both;
-	}
 	#hero canvas[data-ready="true"] {
 		animation: boot 560ms steps(12) backwards;
 		mask-image:
@@ -1080,12 +1077,80 @@ article .preview {
 		animation: panel-open 0.25s ease-out;
 	}
 }
-@keyframes loading-screen {
+/* The initial HTML can show the loader while the scene bundle is still downloading. */
+.boot-screen {
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	visibility: hidden;
+	pointer-events: none;
+}
+.boot-screen > div {
+	display: grid;
+	height: 100%;
+	place-content: center;
+	justify-items: center;
+	gap: 20px;
+	background: var(--clr-bg);
+	font: 32px/1 var(--pixel);
+	transition: opacity 180ms ease-out;
+}
+.boot-screen span::after {
+	content: "";
+	display: block;
+	height: 8px;
+	margin-top: 18px;
+	background: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 12px);
+	animation: boot-meter 1s steps(12) 4 alternate 400ms;
+}
+@media (scripting: enabled) {
+	.boot-screen {
+		animation: boot-window 4s 400ms both;
+	}
+	#hero canvas:not([data-ready]) + .boot-screen {
+		pointer-events: auto;
+	}
+}
+#hero canvas[data-ready] + .boot-screen {
+	display: none;
+	transition: display 180ms allow-discrete;
+}
+#hero canvas[data-ready] + .boot-screen > div {
+	opacity: 0;
+}
+body:focus-within .boot-screen,
+body:has(:target:not(#hero)) .boot-screen {
+	display: none;
+}
+@keyframes boot-window {
+	0%,
+	100% {
+		visibility: hidden;
+		opacity: 0;
+	}
+	4%,
+	95% {
+		visibility: visible;
+		opacity: 1;
+	}
+}
+@keyframes boot-meter {
 	from {
-		clip-path: inset(0 0 100%);
+		clip-path: inset(0 90% 0 0);
 	}
 	to {
 		clip-path: inset(0);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.boot-screen span::after {
+		animation: none;
+	}
+	.boot-screen > div {
+		transition: none;
+	}
+	.boot-screen {
+		animation-timing-function: steps(1);
 	}
 }
 @keyframes boot {
